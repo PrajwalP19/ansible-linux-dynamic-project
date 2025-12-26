@@ -1,0 +1,11 @@
+---
+
+- name: Apply baseline configuration to all servers
+  hosts:
+    - _web
+    - _utility
+  become: true
+
+
+  roles:
+    - common
