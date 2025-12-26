@@ -1,0 +1,22 @@
+---
+- name: Check nginx status on all web servers
+  command: systemctl is-active nginx
+  delegate_to: "{{ item }}"
+  loop: "{{ groups['_web'] }}"
+  run_once: true
+  register: nginx_check
+  ignore_errors: true
+  changed_when: false
+
+- name: Fail if nginx is not running on any web server
+  fail:
+    msg: |
+      Nginx is NOT running on one or more web servers.
+      Check results:
+      {{ nginx_check.results | map(attribute='item') | list }}
+  when: >
+    nginx_check.results
+    | selectattr('rc', 'ne', 0)
+    | list
+    | length > 0
+

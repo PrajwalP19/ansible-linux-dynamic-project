@@ -16,3 +16,10 @@
   become: true
   roles:
     - web
+
+
+- name: Run utility checks
+  hosts: _utility
+  become: true
+  roles:
+    - utility
