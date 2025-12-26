@@ -9,3 +9,10 @@
 
   roles:
     - common
+
+
+- name: Configure web servers
+  hosts: _web
+  become: true
+  roles:
+    - web
