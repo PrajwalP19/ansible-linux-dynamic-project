@@ -1,0 +1,12 @@
+# Ignore SSH keys
+*.pem
+
+# Ignore AWS credentials
+.aws/
+
+# Ignore retry files
+*.retry
+
+# Ignore Python cache
+__pycache__/
+
